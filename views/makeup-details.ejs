@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= item.name %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <h1><%= item.name %></h1>
+
+  <p><strong>Brand:</strong> <%= item.brand %></p>
+  <p><strong>Type:</strong> <%= item.type %></p>
+  <p><strong>Price:</strong> <%= item.price %></p>
+  <p><strong>In Stock:</strong> <%= item.inStock ? "Yes" : "No" %></p>
+
+  <a href="/makeup/<%= item._id %>/edit">Update</a>
+
+  <form action="/makeup/<%= item._id %>/delete" method="POST">
+    <button type="submit">Delete</button>
+  </form>
+
+  <a href="/makeup">Back to all</a>
+</body>
+</html>

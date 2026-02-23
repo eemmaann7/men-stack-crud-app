@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Makeup</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <h1>All Makeup</h1>
+
+  <a href="/makeup/new">Add new</a>
+
+  <ul>
+    <% allMakeup.forEach((item) => { %>
+      <li>
+        <a href="/makeup/<%= item._id %>">
+          <%= item.name %> - <%= item.brand %>
+        </a>
+
+        <div style="margin-top:10px;">
+          <a href="/makeup/<%= item._id %>/edit">Update</a>
+
+          <form action="/makeup/<%= item._id %>/delete" method="POST">
+            <button type="submit">Delete</button>
+          </form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+
+  <a href="/">Back Home</a>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Update <%= item.name %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <h1>Update Makeup</h1>
+
+  <form action="/makeup/<%= item._id %>/update" method="POST">
+    <input name="name" value="<%= item.name %>" required />
+    <input name="brand" value="<%= item.brand %>" required />
+    <input name="type" value="<%= item.type %>" required />
+    <input name="price" type="number" min="0" step="0.01" value="<%= item.price %>" required />
+
+    <label>
+      In Stock?
+      <input type="checkbox" name="inStock" <%= item.inStock ? "checked" : "" %> />
+    </label>
+
+    <button type="submit">Save Changes</button>
+  </form>
+
+  <a href="/makeup/<%= item._id %>">Cancel</a>
+</body>
+</html>
